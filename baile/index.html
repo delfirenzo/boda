@@ -25,6 +25,8 @@ frame.addEventListener('load',()=>{
     .page>section.dance-gift-restored{display:block!important;position:relative!important;background:#fcf3ea!important}
     .dance-gift-restored img{display:block!important;width:100%!important;height:auto!important}
     .dance-gift-overlay{display:none!important}
+    .dance-gift-price{position:absolute!important;top:49%!important;left:5%!important;width:90%!important;box-sizing:border-box!important;padding:8px 4px!important;background:#fcf3ea!important;color:#5a1727!important;text-align:center!important;font:italic clamp(16px,2.4vw,25px) Georgia,serif!important;letter-spacing:.01em!important;z-index:5!important}
+
     .dance-invite{display:flex!important;box-sizing:border-box;min-height:72vh;padding:12vh 9vw 14vh;align-items:center;justify-content:center;text-align:center;background:#f6f0e7;color:#3a0314;position:relative}
     .dance-invite:before{content:"";position:absolute;inset:5vh 5vw;border:1px solid rgba(58,3,20,.35);pointer-events:none}
     .dance-inner{max-width:720px;position:relative}
@@ -67,6 +69,13 @@ frame.addEventListener('load',()=>{
         giftSection.classList.add('dance-gift-restored');
         const overlay=giftSection.querySelector('.dance-gift-overlay');
         if(overlay)overlay.remove();
+        if(!giftSection.querySelector('.dance-gift-price')){
+          giftSection.style.position='relative';
+          const price=d.createElement('div');
+          price.className='dance-gift-price';
+          price.textContent='Valor de la entrada: USD 25';
+          giftSection.appendChild(price);
+        }
       }
     }
   }
