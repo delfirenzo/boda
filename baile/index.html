@@ -10,7 +10,7 @@ iframe{display:block;width:100%;height:100vh;border:0}
 </style>
 </head>
 <body>
-<iframe id="invitation" title="Invitación al baile de Delfi y Renzo" src="../"></iframe>
+<iframe id="invitation" title="Invitación al baile de Delfi y Renzo" src="../?vista=baile20261221"></iframe>
 <script>
 const frame=document.getElementById('invitation');
 frame.addEventListener('load',()=>{
@@ -41,11 +41,10 @@ frame.addEventListener('load',()=>{
   d.head.appendChild(style);
   // La hoja compuesta original contiene la Basílica y la ceremonia:
   // se elimina completa de la tarjeta del baile, sin tocar el archivo original.
-  d.querySelectorAll('section.ceremony-schedule-combined').forEach(el=>el.remove());
-  d.querySelectorAll('img[alt*="Ceremonia"]').forEach(img=>{
-    const section=img.closest('section');
-    if(section)section.remove();
+  d.querySelectorAll('section.ceremony-schedule-combined, main.page > section.img-sec:has(img[alt*="Ceremonia"])').forEach(el=>{
+    el.remove();
   });
+  d.querySelectorAll('img[alt*="Basílica"], a[aria-label*="Basílica"], a[href*="Bas%C3%ADlica"]').forEach(el=>el.remove());
   const hero=d.querySelector('.page .hero');
   const page=d.querySelector('.page');
   if(hero&&page&&!d.querySelector('.dance-invite')){
