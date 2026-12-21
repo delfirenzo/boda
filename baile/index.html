@@ -39,6 +39,13 @@ frame.addEventListener('load',()=>{
     @media(max-width:600px){.dance-invite{min-height:70vh;padding:10vh 8vw 12vh}.dance-invite:before{inset:4vh 4vw}}
   `;
   d.head.appendChild(style);
+  // La hoja compuesta original contiene la Basílica y la ceremonia:
+  // se elimina completa de la tarjeta del baile, sin tocar el archivo original.
+  d.querySelectorAll('section.ceremony-schedule-combined').forEach(el=>el.remove());
+  d.querySelectorAll('img[alt*="Ceremonia"]').forEach(img=>{
+    const section=img.closest('section');
+    if(section)section.remove();
+  });
   const hero=d.querySelector('.page .hero');
   const page=d.querySelector('.page');
   if(hero&&page&&!d.querySelector('.dance-invite')){
