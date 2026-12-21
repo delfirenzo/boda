@@ -19,6 +19,7 @@ frame.addEventListener('load',()=>{
   const style=d.createElement('style');
   style.textContent=`
     .page>section:not(.hero){display:none!important}
+    section.ceremony-schedule-combined{display:none!important}
     .dance-invite{display:flex!important;box-sizing:border-box;min-height:72vh;padding:12vh 9vw 14vh;align-items:center;justify-content:center;text-align:center;background:#f6f0e7;color:#3a0314;position:relative}
     .dance-invite:before{content:"";position:absolute;inset:5vh 5vw;border:1px solid rgba(58,3,20,.35);pointer-events:none}
     .dance-inner{max-width:720px;position:relative}
@@ -38,7 +39,7 @@ frame.addEventListener('load',()=>{
     section.className='dance-invite';
     section.innerHTML=`
       <div class="dance-inner">
-        <p class="dance-kicker">DELF I &amp; RENZO</p>
+        <p class="dance-kicker">DELFI &amp; RENZO</p>
         <h1 class="dance-title">¡La fiesta continúa!</h1>
         <p class="dance-copy">Queremos seguir celebrando este día tan especial con vos. Te esperamos para compartir una noche llena de música, alegría y baile.</p>
         <p class="dance-time">23:00 hs</p>
