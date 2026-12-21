@@ -22,10 +22,11 @@ frame.addEventListener('load',()=>{
     section.ceremony-schedule-combined{display:none!important}
     .page>section.dance-timeline{display:block!important;position:relative!important;width:100%;height:38vw;min-height:145px;max-height:260px;overflow:hidden;background:#f9f1ea}
     .dance-timeline img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;bottom:0}
-    .page>section.dance-price{display:flex!important;box-sizing:border-box;justify-content:center;align-items:center;text-align:center;padding:5vh 8vw;background:#f9f1ea;color:#3a0314}
-    .dance-price-inner{border-top:1px solid rgba(58,3,20,.35);border-bottom:1px solid rgba(58,3,20,.35);padding:1.5rem 2rem}
-    .dance-price-label{font:italic 1.05rem Georgia,serif;letter-spacing:.08em;margin:0 0 .7rem;color:#806b5b}
-    .dance-price-value{font:normal clamp(2rem,5vw,3rem) Georgia,serif;margin:0;color:#3a0314}
+    .page>section.dance-price{display:flex!important;box-sizing:border-box;min-height:42vh;justify-content:center;align-items:center;text-align:center;padding:7vh 8vw;background:#f9f1ea;color:#3a0314;position:relative}
+    .dance-price:before{content:"";position:absolute;inset:4vh 5vw;border:1px solid rgba(58,3,20,.3);pointer-events:none}
+    .dance-price-inner{position:relative;border-top:1px solid rgba(58,3,20,.35);border-bottom:1px solid rgba(58,3,20,.35);padding:1.8rem 2.2rem}
+    .dance-price-label{font:normal clamp(1.8rem,4.5vw,2.8rem) Georgia,serif;letter-spacing:.02em;margin:0 0 .7rem;color:#3a0314}
+    .dance-price-value{font:normal clamp(2.4rem,6vw,3.8rem) Georgia,serif;margin:0;color:#3a0314}
     .dance-invite{display:flex!important;box-sizing:border-box;min-height:72vh;padding:12vh 9vw 14vh;align-items:center;justify-content:center;text-align:center;background:#f6f0e7;color:#3a0314;position:relative}
     .dance-invite:before{content:"";position:absolute;inset:5vh 5vw;border:1px solid rgba(58,3,20,.35);pointer-events:none}
     .dance-inner{max-width:720px;position:relative}
@@ -61,10 +62,18 @@ frame.addEventListener('load',()=>{
       img.alt='Cronograma: 23:00 hs, baile';
       timeline.appendChild(img);
       section.insertAdjacentElement('afterend',timeline);
+      const gift=d.querySelector('section.img-sec img[alt*="Wedding Gift"]');
       const price=d.createElement('section');
       price.className='dance-price';
       price.innerHTML='<div class="dance-price-inner"><p class="dance-price-label">Valor del baile</p><p class="dance-price-value">USD 25</p></div>';
-      timeline.insertAdjacentElement('afterend',price);
+      if(gift){
+        const giftSection=gift.closest('section');
+        giftSection.className='dance-price';
+        giftSection.innerHTML=price.innerHTML;
+        timeline.insertAdjacentElement('afterend',giftSection);
+      }else{
+        timeline.insertAdjacentElement('afterend',price);
+      }
     }
   }
   const resize=()=>{frame.style.height=Math.max(d.documentElement.scrollHeight,window.innerHeight)+'px'};
