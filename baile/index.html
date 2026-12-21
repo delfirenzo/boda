@@ -3,75 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delfi &amp; Renzo · Baile</title>
+<title>Delfi &amp; Renzo</title>
 <style>
-html,body{margin:0;padding:0;width:100%;min-height:100%;background:#f6f0e7}
+html,body{margin:0;padding:0;width:100%;min-height:100%;background:#f4efe6}
 iframe{display:block;width:100%;height:100vh;border:0}
 </style>
 </head>
 <body>
-<iframe id="invitation" title="Invitación al baile de Delfi y Renzo" src="../"></iframe>
+<iframe id="invitation" title="Invitación original de Delfi y Renzo" src="../"></iframe>
 <script>
 const frame=document.getElementById('invitation');
 frame.addEventListener('load',()=>{
-  const d=frame.contentDocument;
-  if(!d)return;
-  const style=d.createElement('style');
-  style.textContent=`
-    .page>section:not(.hero){display:none!important}
-    section.ceremony-schedule-combined{display:none!important}
-    .page>section.dance-timeline{display:block!important;position:relative!important;width:100%;height:112vw;min-height:390px;max-height:none;overflow:hidden;background:#f9f1ea}
-    .dance-timeline img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;bottom:0}
-    .page>section.dance-gift-restored{display:block!important;position:relative!important;background:#fcf3ea!important}
-    .dance-gift-restored img{display:block!important;width:100%!important;height:auto!important}
-    .dance-gift-overlay{display:none!important}
-    .dance-invite{display:flex!important;box-sizing:border-box;min-height:72vh;padding:12vh 9vw 14vh;align-items:center;justify-content:center;text-align:center;background:#f6f0e7;color:#3a0314;position:relative}
-    .dance-invite:before{content:"";position:absolute;inset:5vh 5vw;border:1px solid rgba(58,3,20,.35);pointer-events:none}
-    .dance-inner{max-width:720px;position:relative}
-    .dance-kicker{font:italic 1.05rem Georgia,serif;letter-spacing:.16em;margin:0 0 1.8rem;color:#806b5b}
-    .dance-title{font:normal clamp(2.3rem,6vw,4.4rem) Georgia,serif;line-height:1.12;margin:0 0 1.4rem;color:#3a0314}
-    .dance-copy{font:normal clamp(1.05rem,2.3vw,1.35rem) Georgia,serif;line-height:1.8;margin:0 auto 1.8rem;max-width:570px}
-    .dance-time{font:normal clamp(2rem,5vw,3.2rem) Georgia,serif;letter-spacing:.06em;margin:1.4rem 0;color:#3a0314}
-    .dance-date{font:normal .95rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#806b5b;margin:0 0 2rem}
-    .dance-button{display:inline-block;padding:1rem 2.2rem;border:1px solid #3a0314;color:#3a0314;text-decoration:none;font:normal .9rem Georgia,serif;letter-spacing:.12em;text-transform:uppercase;background:transparent}
-    @media(max-width:600px){.dance-invite{min-height:70vh;padding:10vh 8vw 12vh}.dance-invite:before{inset:4vh 4vw}}
-  `;
-  d.head.appendChild(style);
-  const hero=d.querySelector('.page .hero');
-  const page=d.querySelector('.page');
-  if(hero&&page&&!d.querySelector('.dance-invite')){
-    const section=d.createElement('section');
-    section.className='dance-invite';
-    section.innerHTML=`
-      <div class="dance-inner">
-        <p class="dance-kicker">DELFI &amp; RENZO</p>
-        <h1 class="dance-title">¡La fiesta continúa!</h1>
-        <p class="dance-copy">Queremos seguir celebrando este día tan especial con vos. Te esperamos para compartir una noche llena de música, alegría y baile.</p>
-        <p class="dance-time">23:00 hs</p>
-        <p class="dance-date">13 de febrero de 2027 · Terra Oliva</p>
-        <a class="dance-button" href="https://wa.me/5492616991043?text=Hola%20Delfi%20y%20Renzo%2C%20confirmo%20mi%20asistencia%20al%20baile%20del%2013%20de%20febrero." target="_blank" rel="noopener">Confirmar asistencia</a>
-      </div>`;
-    hero.insertAdjacentElement('afterend',section);
-    const combined=d.querySelector('section.ceremony-schedule-combined img');
-    if(combined){
-      const timeline=d.createElement('section');
-      timeline.className='dance-timeline';
-      const img=combined.cloneNode(true);
-      img.alt='Cronograma: 23:00 hs, baile';
-      timeline.appendChild(img);
-      section.insertAdjacentElement('afterend',timeline);
-      const gift=d.querySelector('section.img-sec img[alt*="Wedding Gift"]');
-      if(gift){
-        const giftSection=gift.closest('section');
-        giftSection.classList.remove('dance-gift-replacement');
-        giftSection.classList.add('dance-gift-restored');
-        const overlay=giftSection.querySelector('.dance-gift-overlay');
-        if(overlay)overlay.remove();
-      }
-    }
-  }
-  const resize=()=>{frame.style.height=Math.max(d.documentElement.scrollHeight,window.innerHeight)+'px'};
-  setTimeout(resize,250);
+  const resize=()=>{
+    try{frame.style.height=Math.max(frame.contentDocument.documentElement.scrollHeight,window.innerHeight)+'px'}catch(e){}
+  };
+  resize();
+  setTimeout(resize,300);
   setTimeout(resize,1000);
   window.addEventListener('resize',resize);
 });
