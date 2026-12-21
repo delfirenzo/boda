@@ -18,10 +18,12 @@ frame.addEventListener('load',()=>{
   if(!d)return;
   const style=d.createElement('style');
   style.textContent=`
-    main.page > section.ceremony-schedule-combined{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+    main.page > section.ceremony-schedule-combined{display:none!important}
     main.page > section.img-sec:has(img[alt*="Ceremonia"]){display:none!important}
     a[aria-label*="Basílica"],a[href*="Bas%C3%ADlica"]{display:none!important;pointer-events:none!important}
     .page>section:not(.hero){display:none!important}
+    .page>section.dance-timeline{display:block!important;position:relative!important;width:100%!important;height:97vw!important;min-height:360px!important;overflow:hidden!important;background:#f9f1ea!important}
+    .dance-timeline img{position:absolute!important;display:block!important;width:100%!important;height:auto!important;max-width:none!important;left:0!important;top:-90vw!important}
     section.ceremony-schedule-combined{display:none!important}
     .page>section.dance-timeline{display:block!important;position:relative!important;width:100%;height:112vw;min-height:390px;max-height:none;overflow:hidden;background:#f9f1ea}
     .dance-timeline img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;bottom:0}
@@ -44,10 +46,7 @@ frame.addEventListener('load',()=>{
   d.head.appendChild(style);
   // La hoja compuesta original contiene la Basílica y la ceremonia:
   // se elimina completa de la tarjeta del baile, sin tocar el archivo original.
-  d.querySelectorAll('section.ceremony-schedule-combined, main.page > section.img-sec:has(img[alt*="Ceremonia"])').forEach(el=>{
-    el.remove();
-  });
-  d.querySelectorAll('img[alt*="Basílica"], a[aria-label*="Basílica"], a[href*="Bas%C3%ADlica"]').forEach(el=>el.remove());
+  d.querySelectorAll('a[aria-label*="Basílica"], a[href*="Bas%C3%ADlica"]').forEach(el=>el.remove());
   const hero=d.querySelector('.page .hero');
   const page=d.querySelector('.page');
   if(hero&&page&&!d.querySelector('.dance-invite')){
@@ -65,6 +64,12 @@ frame.addEventListener('load',()=>{
     hero.insertAdjacentElement('afterend',section);
     const combined=d.querySelector('section.ceremony-schedule-combined img');
     if(combined){
+      const timeline=d.createElement('section');
+      timeline.className='dance-timeline';
+      const cropped=combined.cloneNode(true);
+      cropped.alt='Celebración en Terra Oliva';
+      timeline.appendChild(cropped);
+      section.insertAdjacentElement('afterend',timeline);
       const gift=d.querySelector('section.img-sec img[alt*="Wedding Gift"]');
       if(gift){
         const giftSection=gift.closest('section');
