@@ -56,12 +56,6 @@ frame.addEventListener('load',()=>{
     hero.insertAdjacentElement('afterend',section);
     const combined=d.querySelector('section.ceremony-schedule-combined img');
     if(combined){
-      const timeline=d.createElement('section');
-      timeline.className='dance-timeline';
-      const img=combined.cloneNode(true);
-      img.alt='Cronograma: 23:00 hs, baile';
-      timeline.appendChild(img);
-      section.insertAdjacentElement('afterend',timeline);
       const gift=d.querySelector('section.img-sec img[alt*="Wedding Gift"]');
       if(gift){
         const giftSection=gift.closest('section');
